@@ -1,0 +1,97 @@
+const technicalDictionary = {
+    "j d k": "JDK",
+    "d s a": "DSA",
+    "a p i": "API",
+    "u i": "UI",
+    "j s": "JS",
+    "c s s": "CSS",
+    "h t m l": "HTML",
+    "s q l": "SQL",
+    "a w s": "AWS",
+    "g c p": "GCP",
+    "v m": "VM",
+    "o s": "OS",
+    "i o": "I/O",
+    "c p u": "CPU",
+    "r a m": "RAM",
+    "n p m": "npm",
+    "p h p": "PHP",
+    "j s o n": "JSON",
+    "x m l": "XML",
+    "h t t p": "HTTP",
+    "u r l": "URL",
+    "m a c": "Mac",
+    "a p p l e": "Apple",
+    "r e a c t": "React",
+    "n o d e j s": "Node.js",
+    "node js": "Node.js",
+    "type script": "TypeScript",
+    "javascript": "JavaScript",
+    "java script": "JavaScript",
+    "github": "GitHub",
+    "git hub": "GitHub",
+    "gitlab": "GitLab",
+    "docker": "Docker",
+    "kubernetes": "Kubernetes",
+    "mac book": "MacBook",
+    "macbook": "MacBook",
+    "linux": "Linux",
+    "windows": "Windows",
+    "ubuntu": "Ubuntu",
+    "v p n": "VPN",
+    "i p": "IP",
+    "d n s": "DNS",
+    "s s h": "SSH",
+    "s s l": "SSL",
+    "t l s": "TLS",
+    "j w t": "JWT",
+    "o a u t h": "OAuth",
+    "g r p c": "gRPC",
+    "r e s t": "REST",
+    "g r a p h q l": "GraphQL",
+    "p o s t g r e s": "Postgres",
+    "m y s q l": "MySQL",
+    "m o n g o": "Mongo",
+    "r e d i s": "Redis",
+    "k a f k a": "Kafka",
+    "e l a s t i c": "Elastic",
+    "n g i n x": "NGINX",
+    "a p a c h e": "Apache",
+    "a z u r e": "Azure",
+    "v p c": "VPC",
+    "e c two": "EC2",
+    "s three": "S3",
+    "c i c d": "CI/CD",
+    "c r m": "CRM",
+    "e r p": "ERP",
+    "s a a s": "SaaS",
+    "p a a s": "PaaS",
+    "i a a s": "IaaS",
+    "m a c o s": "macOS",
+    "i o s": "iOS",
+    "a n d r o i d": "Android",
+    "c plus plus": "C++",
+    "c sharp": "C#",
+    "dot net": ".NET",
+    "golang": "Go",
+    "kotlin": "Kotlin",
+    "swift": "Swift",
+    "rust": "Rust",
+    "ruby": "Ruby",
+    "python": "Python"
+};
+
+function applyTechnicalDictionary(text) {
+    if (!text) return text;
+
+    let finalText = text;
+    for (const [key, value] of Object.entries(technicalDictionary)) {
+        // Use word boundary to replace exact matches case-insensitively
+        const regex = new RegExp(`\\b${key}\\b`, 'gi');
+        finalText = finalText.replace(regex, value);
+    }
+    
+    return finalText;
+}
+
+module.exports = { applyTechnicalDictionary };
